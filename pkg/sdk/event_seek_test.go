@@ -39,7 +39,7 @@ func TestEventReaderRejectedSeekLeavesCursorUsable(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	reader := NewEventReader(writers.ArrayPtr()).Reader()
+	reader := (&eventReader{evt: evtWriter.(*eventWriter).ssPluginEvt}).Reader()
 	if _, err := reader.Seek(2, io.SeekStart); err != nil {
 		t.Fatal(err)
 	}
